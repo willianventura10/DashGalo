@@ -8,7 +8,7 @@ Dashboard (PWA, celular e computador) com todas as partidas do Atlético Mineiro
 2. `npm run gerar` passa cada post pelo parser (`src/parser/ficha.ts`) e grava `public/data/partidas.json` (resumo dos jogos) e `public/data/fichas.json` (escalações, carregadas só na ficha do jogo).
 3. O app (React + Vite + vite-plugin-pwa) calcula tudo no navegador a partir desses arquivos.
 
-O GitHub Actions (`.github/workflows/pipeline.yml`) roda a cada push, toda segunda-feira às 06:17 e sob demanda: testes → coleta → commit dos dados brutos (se mudaram) → build → testes visuais → deploy no GitHub Pages (só na `main`). Em **Settings › Pages**, a fonte deve ser **GitHub Actions**.
+O GitHub Actions (`.github/workflows/pipeline.yml`) roda a cada push, às segundas, quartas e sextas às 02:00 (Brasília) e sob demanda: testes → coleta → commit dos dados brutos (se mudaram) → build → testes visuais → deploy no GitHub Pages (só na `main`). Em **Settings › Pages**, a fonte deve ser **GitHub Actions**.
 
 ## Convenções
 
