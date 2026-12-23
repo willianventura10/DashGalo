@@ -57,7 +57,7 @@ export function mesmaNoticia(a: string, b: string): boolean {
 const DIA = 86_400_000;
 
 /** Mais recentes primeiro, sem repetição, até 3 por veículo e nada com mais de 7 dias. */
-export function selecionar(todas: Noticia[], agora: Date, total = 8, porVeiculo = 3): Noticia[] {
+export function selecionar(todas: Noticia[], agora: Date, total = 9, porVeiculo = 3): Noticia[] {
   const saida: Noticia[] = [];
   for (const n of [...todas].sort((a, b) => b.data.localeCompare(a.data))) {
     if (saida.length === total) break;

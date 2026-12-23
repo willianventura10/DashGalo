@@ -55,8 +55,8 @@ export function Geral({ ps, todas }: { ps: Partida[]; todas: Partida[] }) {
           </p>
         </section>
       )}
-      <Numeros r={r} />
       <Noticias />
+      <Numeros r={r} />
       <section className="cartao">
         <h3 style={{ marginBottom: 12 }}>Vitórias, empates e derrotas</h3>
         <BarraVED r={r} />

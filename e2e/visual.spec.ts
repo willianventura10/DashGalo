@@ -101,14 +101,17 @@ test('jogador inexistente mostra orientação', async ({ page }) => {
   await expect(page.getByText(/Nenhum jogador com/)).toBeVisible();
 });
 
-test('notícias: mostra 5, expande e abre a matéria no portal', async ({ page }) => {
+test('notícias: abaixo do próximo jogo, por veículo na ordem ge, Itatiaia, FalaGalo', async ({ page }) => {
   await page.goto('#/');
   const bloco = page.getByRole('region', { name: 'Últimas notícias' });
-  await expect(bloco.getByRole('listitem')).toHaveCount(5);
+  await expect(bloco.getByRole('heading', { level: 4 })).toHaveText(['ge', 'Itatiaia', 'FalaGalo']);
+  await expect(bloco.getByRole('listitem')).toHaveCount(6); // 2 por veículo
   await expect(bloco.getByText('Atualizado há 2 h')).toBeVisible();
-  await bloco.getByRole('button', { name: 'Mostrar mais 2' }).click();
+  await bloco.getByRole('button', { name: 'Mostrar mais 1' }).click();
   await expect(bloco.getByRole('listitem')).toHaveCount(7);
   await expect(bloco.getByRole('link').first()).toHaveAttribute('href', 'https://ge.globo.com/teste-1');
+  const topo = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y;
+  expect(await topo('[aria-label="Últimas notícias"]')).toBeLessThan(await topo('main .numeros'));
 });
 
 test('notícias somem quando a coleta parou ou está fora do ar', async ({ page }) => {
