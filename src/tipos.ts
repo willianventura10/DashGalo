@@ -79,3 +79,16 @@ export interface ArquivoPartidas {
 }
 
 export type ArquivoFichas = Record<string, Ficha>;
+
+/** Manchete de um portal: só título, veículo, horário e link para a matéria original. */
+export interface Noticia {
+  titulo: string;
+  url: string;
+  veiculo: string;
+  data: string; // ISO 8601, UTC
+}
+
+export interface ArquivoNoticias {
+  coletadoEm: string;
+  noticias: Noticia[];
+}

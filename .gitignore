@@ -1,6 +1,7 @@
 node_modules
 dist
 public/data
+noticias.json
 test-results
 playwright-report
 *.local

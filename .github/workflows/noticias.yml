@@ -1,0 +1,36 @@
+name: Notícias
+
+# Grava só o noticias.json na branch "noticias", que o app lê direto. Não republica o site.
+on:
+  schedule:
+    - cron: '23 */3 * * *' # a cada 3 horas
+  workflow_dispatch:
+  push:
+    paths: [scripts/noticias.ts, src/parser/noticias.ts, .github/workflows/noticias.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: noticias
+  cancel-in-progress: true
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run noticias
+      - name: Publicar na branch de dados (sempre um único commit)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan dados-noticias
+          git rm -rq --cached .
+          git add -f noticias.json
+          git commit -qm "notícias: $(date -u +%FT%TZ)"
+          git push -f origin HEAD:refs/heads/noticias

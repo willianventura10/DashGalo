@@ -5,6 +5,7 @@ import type { Partida } from '../tipos';
 import { BarraVED, CasaFora, Cartao, ListaJogos, Numeros, Tabela, linkJogo } from '../ui/comum';
 import { GraficoAprov, GraficoVED } from '../ui/graficos';
 import { nomeCompeticao } from '../ui/Filtros';
+import { Noticias } from '../ui/Noticias';
 
 export function Geral({ ps, todas }: { ps: Partida[]; todas: Partida[] }) {
   const r = resumo(ps);
@@ -55,6 +56,7 @@ export function Geral({ ps, todas }: { ps: Partida[]; todas: Partida[] }) {
         </section>
       )}
       <Numeros r={r} />
+      <Noticias />
       <section className="cartao">
         <h3 style={{ marginBottom: 12 }}>Vitórias, empates e derrotas</h3>
         <BarraVED r={r} />

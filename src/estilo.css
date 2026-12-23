@@ -228,3 +228,10 @@ td a:hover { text-decoration: underline; }
 .sugestoes { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .sugestoes a { display: inline-block; border: 1px solid var(--eixo); border-radius: 999px; padding: 4px 12px; text-decoration: none; font-size: 0.875rem; }
 .sugestoes a:hover { border-color: var(--ouro); color: var(--ouro); }
+
+/* notícias */
+.noticias { list-style: none; margin: 0; padding: 0; }
+.noticias li { display: grid; gap: 2px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.noticias li:last-child { border-bottom: none; }
+.noticias a { text-decoration: none; font-weight: 550; line-height: 1.35; }
+.noticias a:hover { text-decoration: underline; }
