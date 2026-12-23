@@ -16,3 +16,13 @@ export const hojeISO = () => {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 };
+
+/** "há 5 min", "há 3 h", "há 4 dias". */
+export function fHaQuanto(iso: string, agora = Date.now()): string {
+  const min = Math.max(0, Math.round((agora - Date.parse(iso)) / 60_000));
+  if (min < 60) return min < 1 ? 'agora' : `há ${min} min`;
+  const h = Math.floor(min / 60);
+  if (h < 24) return `há ${h} h`;
+  const d = Math.floor(h / 24);
+  return d === 1 ? 'há 1 dia' : `há ${d} dias`;
+}

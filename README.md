@@ -10,6 +10,10 @@ Dashboard (PWA, celular e computador) com todas as partidas do Atlético Mineiro
 
 O GitHub Actions (`.github/workflows/pipeline.yml`) roda a cada push, às segundas, quartas e sextas às 02:00 (Brasília) e sob demanda: testes → coleta → commit dos dados brutos (se mudaram) → build → testes visuais → deploy no GitHub Pages (só na `main`). Em **Settings › Pages**, a fonte deve ser **GitHub Actions**.
 
+## Notícias
+
+O workflow `.github/workflows/noticias.yml` roda a cada 3 horas, lê os feeds do FalaGalo e do ge e a página do Atlético na Itatiaia (que não tem feed) e grava `noticias.json` na branch `noticias`, sempre num único commit. O app lê esse arquivo direto do GitHub, sem republicar o site. São guardados só título, veículo, horário e link. O bloco some se a última coleta tiver mais de 48 horas.
+
 ## Convenções
 
 - Amistosos e jogos do Atlético-B ficam fora por padrão e entram pelos filtros.

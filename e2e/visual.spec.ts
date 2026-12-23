@@ -16,6 +16,20 @@ const ROTAS: [string, string][] = [
   ['jogos', '#/jogos'],
 ];
 
+// As notícias vêm de fora do site: nos testes a resposta é fixa (sem rede), salvo quando o teste define outra.
+const NOTICIAS = 'https://raw.githubusercontent.com/**/noticias.json';
+const responderNoticias = (page: Page, coletadoHaHoras: number) => {
+  const iso = (h: number) => new Date(Date.now() - h * 3_600_000).toISOString();
+  const noticias = Array.from({ length: 7 }, (_, i) => ({
+    titulo: `Manchete de teste número ${i + 1}, com tamanho parecido ao de um título real de portal`,
+    url: `https://ge.globo.com/teste-${i + 1}`,
+    veiculo: ['ge', 'FalaGalo', 'Itatiaia'][i % 3],
+    data: iso(coletadoHaHoras + i * 5),
+  }));
+  return page.route(NOTICIAS, (r) => r.fulfill({ json: { coletadoEm: iso(coletadoHaHoras), noticias } }));
+};
+test.beforeEach(({ page }) => responderNoticias(page, 2));
+
 function vigiarErros(page: Page) {
   const erros: string[] = [];
   page.on('pageerror', (e) => erros.push(e.message));
@@ -85,4 +99,30 @@ test('jogador inexistente mostra orientação', async ({ page }) => {
   await page.goto('#/jogadores');
   await page.getByRole('searchbox', { name: 'Buscar jogador' }).fill('xyzw');
   await expect(page.getByText(/Nenhum jogador com/)).toBeVisible();
+});
+
+test('notícias: abaixo do próximo jogo, por veículo na ordem ge, Itatiaia, FalaGalo', async ({ page }) => {
+  await page.goto('#/');
+  const bloco = page.getByRole('region', { name: 'Últimas notícias' });
+  await expect(bloco.getByRole('heading', { level: 4 })).toHaveText(['ge', 'Itatiaia', 'FalaGalo']);
+  await expect(bloco.getByRole('listitem')).toHaveCount(6); // 2 por veículo
+  await expect(bloco.getByText('Atualizado há 2 h')).toBeVisible();
+  await bloco.getByRole('button', { name: 'Mostrar mais 1' }).click();
+  await expect(bloco.getByRole('listitem')).toHaveCount(7);
+  await expect(bloco.getByRole('link').first()).toHaveAttribute('href', 'https://ge.globo.com/teste-1');
+  const topo = async (sel: string) => (await page.locator(sel).first().boundingBox())!.y;
+  expect(await topo('[aria-label="Últimas notícias"]')).toBeLessThan(await topo('main .numeros'));
+});
+
+test('notícias somem quando a coleta parou ou está fora do ar', async ({ page }) => {
+  await responderNoticias(page, 60);
+  await page.goto('#/');
+  await expect(page.locator('main .numeros')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByRole('region', { name: 'Últimas notícias' })).toHaveCount(0);
+  await page.route(NOTICIAS, (r) => r.fulfill({ status: 404, body: '' }));
+  await page.reload();
+  await expect(page.locator('main .numeros')).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  await expect(page.getByRole('region', { name: 'Últimas notícias' })).toHaveCount(0);
 });

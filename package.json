@@ -10,6 +10,7 @@
     "test": "vitest run --passWithNoTests",
     "coletar": "tsx scripts/coletar.ts",
     "gerar": "tsx scripts/gerar.ts",
+    "noticias": "tsx scripts/noticias.ts",
     "e2e": "playwright test"
   },
   "dependencies": {
