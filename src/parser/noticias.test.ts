@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Noticia } from '../tipos';
-import { lerItatiaia, lerRss, mesmaNoticia, selecionar } from './noticias';
+import { ehDoGalo, lerItatiaia, lerRss, mesmaNoticia, selecionar } from './noticias';
 
 const n = (titulo: string, veiculo: string, data: string): Noticia => ({ titulo, veiculo, data, url: `https://x/${titulo}` });
 const agora = new Date('2026-12-23T13:00:00Z');
@@ -32,6 +32,14 @@ describe('leitura das fontes', () => {
 });
 
 describe('seleção', () => {
+  it('ge: fica a seção do Atlético ou título que cita o clube; sai ex-jogador e notícia geral', () => {
+    const ge = (titulo: string, caminho: string) => ({ ...n(titulo, 'ge', '2026-12-24T00:00:00Z'), url: `https://ge.globo.com/${caminho}/noticia/x.ghtml` });
+    expect(ehDoGalo(ge('Jovens goleiros comentam relação com Everson', 'futebol/times/atletico-mg'))).toBe(true);
+    expect(ehDoGalo(ge('Cadu Santoro deixa o Bahia e será diretor executivo do Atlético-MG', 'mg/futebol'))).toBe(true);
+    expect(ehDoGalo(ge('Ex-Inter, São Paulo e Vasco, Valdívia assina com novo clube da Coreia do Sul', 'mt/futebol'))).toBe(false);
+    expect(ehDoGalo(ge('Flamengo, Athletico-PR e Palmeiras formaram mais atletas da Série A', 'gato-mestre'))).toBe(false);
+  });
+
   it('reconhece a mesma notícia em veículos diferentes, sem juntar assuntos distintos', () => {
     expect(mesmaNoticia('Junior Santos negocia com o Juventude; veja detalhes', 'Atlético-MG negocia empréstimo de Júnior Santos ao Juventude')).toBe(true);
     expect(mesmaNoticia('Novo executivo do Atlético tem data para chegar a Belo Horizonte', 'Atlético: relembre negociações de próximo executivo com o Grupo City')).toBe(false);
