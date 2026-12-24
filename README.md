@@ -12,7 +12,7 @@ O GitHub Actions (`.github/workflows/pipeline.yml`) roda a cada push, às segund
 
 ## Notícias
 
-O workflow `.github/workflows/noticias.yml` roda a cada 3 horas, lê os feeds do FalaGalo e do ge e a página do Atlético na Itatiaia (que não tem feed) e grava `noticias.json` na branch `noticias`, sempre num único commit. O app lê esse arquivo direto do GitHub, sem republicar o site. São guardados só título, veículo, horário e link. O bloco some se a última coleta tiver mais de 48 horas.
+O workflow `.github/workflows/noticias.yml` roda a cada 3 horas, lê os feeds do FalaGalo e do ge e a página do Atlético na Itatiaia (que não tem feed) e grava `noticias.json` na branch `noticias`, sempre num único commit. O app lê esse arquivo direto do GitHub, sem republicar o site. Do feed do ge entram só as matérias da seção do Atlético ou que citam o clube no título. São guardados só título, veículo, horário e link. O bloco some se a última coleta tiver mais de 48 horas.
 
 ## Convenções
 

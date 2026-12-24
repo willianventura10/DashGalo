@@ -34,6 +34,12 @@ export function lerRss(xml: string, veiculo: string, dominio: string): Noticia[]
   );
 }
 
+/**
+ * O feed do ge para o Atlético traz também matérias que só citam o clube (ex-jogadores, tabelas, outros times).
+ * Fica o que está na seção do Atlético ou cita o clube no título.
+ */
+export const ehDoGalo = (n: Noticia) => n.url.includes('/times/atletico-mg/') || /\b(atletico-mg|galo)\b/.test(normalizar(n.titulo));
+
 /** A Itatiaia não tem feed: lê a lista "Últimas Notícias" da página do Atlético. O horário vem em hora de Brasília. */
 export function lerItatiaia(html: string): Noticia[] {
   return html.split('role="listitem"').slice(1).flatMap((bloco) => {

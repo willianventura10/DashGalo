@@ -6,6 +6,7 @@ on:
     - cron: '23 */3 * * *' # a cada 3 horas
   workflow_dispatch:
   push:
+    branches: [main] # o site no ar lê este arquivo: outras branches não publicam
     paths: [scripts/noticias.ts, src/parser/noticias.ts, .github/workflows/noticias.yml]
 
 permissions:

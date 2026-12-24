@@ -1,11 +1,11 @@
 // Coleta as últimas manchetes do Atlético e grava noticias.json (publicado na branch "noticias").
 import { writeFile } from 'node:fs/promises';
-import { lerItatiaia, lerRss, selecionar } from '../src/parser/noticias';
+import { ehDoGalo, lerItatiaia, lerRss, selecionar } from '../src/parser/noticias';
 import type { ArquivoNoticias, Noticia } from '../src/tipos';
 
 const FONTES: { nome: string; url: string; ler: (corpo: string) => Noticia[] }[] = [
   { nome: 'FalaGalo', url: 'https://falagalo.com.br/feed/', ler: (x) => lerRss(x, 'FalaGalo', 'falagalo.com.br') },
-  { nome: 'ge', url: 'https://ge.globo.com/rss/ge/futebol/times/atletico-mg/', ler: (x) => lerRss(x, 'ge', 'ge.globo.com') },
+  { nome: 'ge', url: 'https://ge.globo.com/rss/ge/futebol/times/atletico-mg/', ler: (x) => lerRss(x, 'ge', 'ge.globo.com').filter(ehDoGalo) },
   { nome: 'Itatiaia', url: 'https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-mineiro/atletico/', ler: lerItatiaia },
 ];
 
